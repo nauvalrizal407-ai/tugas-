@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS db_ppdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE db_ppdb;
+CREATE TABLE IF NOT EXISTS pendaftaran (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nisn CHAR(10) NOT NULL UNIQUE,
+  nama VARCHAR(100) NOT NULL,
+  asal_sekolah VARCHAR(150) NOT NULL,
+  jurusan ENUM('RPL','TKJ') NOT NULL,
+  jenis_kelamin ENUM('Laki-laki','Perempuan') NOT NULL,
+  alamat TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
